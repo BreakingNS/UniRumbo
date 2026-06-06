@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Clean Blog - Start Bootstrap Theme</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body>
+        <!-- Navigation (cargada desde fragments/nav.html) -->
+        <div id="nav-placeholder"></div>
+        <script>
+            fetch('fragments/nav.html')
+                .then(res => res.ok ? res.text() : Promise.reject('No encontrado'))
+                .then(html => { document.getElementById('nav-placeholder').innerHTML = html; })
+                .catch(err => console.error('Error cargando nav:', err));
+        </script>
+        <!-- Page Header-->
+        <header class="masthead" style="background-image: url('assets/img/post-bg.jpg')">
+            <div class="container position-relative px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="post-heading">
+                            <h1>Explorador de Carreras y Ofertas</h1>
+                            <h2 class="subheading">Busca por provincia, área y duración</h2>
+                            <span class="meta">Publicado por <a href="#!">Start Bootstrap</a> · 24 de agosto de 2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Post Content: Filtros en 3 secciones (Ubicación / Área / Duración) -->
+        <article class="mb-4">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="row gy-3">
+                            <!-- Sección 1: Ubicación -->
+                            <div class="col-12">
+                                <div class="card border-primary">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Ubicación</h5>
+                                        <div class="row g-2">
+                                            <div class="col-sm-6">
+                                                <label class="form-label">Provincia</label>
+                                                <select id="f-provincia" class="form-select">
+                                                    <option value="">-- Todas las provincias --</option>
+                                                    <option value="prov1">Provincia 1</option>
+                                                    <option value="prov2">Provincia 2</option>
+                                                    <option value="prov3">Provincia 3</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <label class="form-label">Localidad</label>
+                                                <select id="f-localidad" class="form-select" disabled>
+                                                    <option value="">-- Seleccionar provincia --</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sección 2: Área -->
+                            <div class="col-12">
+                                <div class="card border-success">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Área</h5>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" id="area-tec" value="Tecnología">
+                                            <label class="form-check-label" for="area-tec">Tecnología</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" id="area-soc" value="Ciencias Sociales">
+                                            <label class="form-check-label" for="area-soc">Ciencias Sociales</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" id="area-sal" value="Salud">
+                                            <label class="form-check-label" for="area-sal">Salud</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" id="area-der" value="Derecho">
+                                            <label class="form-check-label" for="area-der">Derecho</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sección 3: Duración -->
+                            <div class="col-12">
+                                <div class="card border-warning">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Duración</h5>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="duracion" id="dur-corta" value="corta">
+                                            <label class="form-check-label" for="dur-corta">Corta (<= 24 meses)</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="duracion" id="dur-media" value="media">
+                                            <label class="form-check-label" for="dur-media">Media (25-48 meses)</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="duracion" id="dur-larga" value="larga">
+                                            <label class="form-check-label" for="dur-larga">Larga (> 48 meses)</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Resultados -->
+                            <div class="col-12">
+                                <div id="results" class="mt-3">No hay filtros aplicados. Presiona "Aplicar filtros" para ver resultados demo.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        <!-- Footer-->
+        <footer class="border-top">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <ul class="list-inline text-center">
+                            <li class="list-inline-item">
+                                <a href="#!">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-twitter fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="#!">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-facebook-f fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="#!">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="small text-center text-muted fst-italic">Copyright &copy; Your Website 2023</div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+        <script>
+            // Mostrar todas las ofertas sin filtrar en la sección #results
+            document.addEventListener('DOMContentLoaded', () => {
+                const results = document.getElementById('results');
+                results.innerHTML = '<div class="text-center">Cargando ofertas...</div>';
+
+                fetch('/api/ofertas')
+                    .then(res => {
+                        if (!res.ok) throw new Error('Error cargando ofertas: ' + res.status);
+                        return res.json();
+                    })
+                    .then(data => renderOfertas(data, results))
+                    .catch(err => {
+                        console.error(err);
+                        results.innerHTML = '<div class="text-danger">Error cargando ofertas.</div>';
+                    });
+            });
+
+            function renderOfertas(ofertas, container) {
+                if (!Array.isArray(ofertas) || ofertas.length === 0) {
+                    container.innerHTML = '<div class="alert alert-info">No hay ofertas disponibles.</div>';
+                    return;
+                }
+
+                const row = document.createElement('div');
+                row.className = 'row gy-3';
+
+                ofertas.forEach(o => {
+                    const col = document.createElement('div');
+                    col.className = 'col-12';
+
+                    const card = document.createElement('div');
+                    card.className = 'card';
+
+                    const body = document.createElement('div');
+                    body.className = 'card-body';
+
+                    // Title
+                    const title = document.createElement('h5');
+                    title.className = 'card-title';
+                    title.textContent = o.nombreOficial || ('Carrera #' + (o.carreraId || o.id || ''));
+
+                    // Subtitle: institucion
+                    const subtitle = document.createElement('h6');
+                    subtitle.className = 'card-subtitle mb-2 text-muted';
+                    subtitle.textContent = (o.institucion && o.institucion.nombre) ? o.institucion.nombre : 'Institución: N/D';
+
+                    // Meta list
+                    const ul = document.createElement('ul');
+                    ul.className = 'list-unstyled small mb-0';
+
+                    const duracion = document.createElement('li');
+                    duracion.innerHTML = '<strong>Duración:</strong> ' + (o.duracionMesesLocal != null ? o.duracionMesesLocal + ' meses' : (o.carreraId ? 'Ver carrera base' : 'N/D'));
+                    ul.appendChild(duracion);
+
+                    const modalidad = document.createElement('li');
+                    modalidad.innerHTML = '<strong>Modalidad:</strong> ' + (o.modalidadLocal || 'N/D');
+                    ul.appendChild(modalidad);
+
+                    const acredit = document.createElement('li');
+                    acredit.innerHTML = '<strong>Acreditación:</strong> ' + (o.acreditacion ? 'Sí' : 'No');
+                    ul.appendChild(acredit);
+
+                    // Optional image thumbnail: prefer institucion.logoPath, fallback to o.urlPlan
+                    const imgSrc = (o.institucion && o.institucion.logoPath) ? o.institucion.logoPath : o.urlPlan;
+                    if (imgSrc) {
+                        const img = document.createElement('img');
+                        img.src = imgSrc;
+                        img.alt = o.nombreOficial || 'Imagen oferta';
+                        img.style.maxWidth = '160px';
+                        img.style.marginRight = '12px';
+                        img.className = 'float-end d-none d-md-block';
+                        body.appendChild(img);
+                    }
+
+                    // Description
+                    const p = document.createElement('p');
+                    p.className = 'card-text';
+                    p.textContent = o.descripcionPlan || '';
+
+                    // Footer links / ids
+                    const footer = document.createElement('div');
+                    footer.className = 'mt-2';
+                    footer.innerHTML = `<small class="text-muted">Oferta ID: ${o.id || '-'} — Carrera ID: ${o.carreraId || '-'}</small>`;
+
+                    body.appendChild(title);
+                    body.appendChild(subtitle);
+                    body.appendChild(ul);
+                    body.appendChild(p);
+                    body.appendChild(footer);
+
+                    card.appendChild(body);
+                    col.appendChild(card);
+                    row.appendChild(col);
+                });
+
+                container.innerHTML = '';
+                container.appendChild(row);
+            }
+        </script>
+    </body>
+</html>
