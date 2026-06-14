@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Login uniRumbo" />
+        <meta name="author" content="uniRumbo" />
+        <title>uniRumbo - Iniciar Sesión</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <link href="css/styles.css" rel="stylesheet" />
+        <style>
+            .login-card { max-width: 480px; margin: -60px auto 40px; }
+            .social-btn { width: 100%; text-align: left; }
+        </style>
+    </head>
+    <body>
+        <div id="nav-placeholder"></div>
+        <script>
+            fetch('fragments/nav.html')
+                .then(res => res.ok ? res.text() : Promise.reject('No encontrado'))
+                .then(html => { document.getElementById('nav-placeholder').innerHTML = html; })
+                .catch(err => console.error('Error cargando nav:', err));
+        </script>
+
+        <!-- Header -->
+        <header class="masthead" style="background-image: url('assets/img/home-bg.jpg')">
+            <div class="container position-relative px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="site-heading">
+                            <h1>Iniciar Sesión</h1>
+                            <span class="subheading">Accedé a tu cuenta uniRumbo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="mb-5">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="card login-card shadow-sm border-0">
+                            <div class="card-body p-4">
+                                <h4 class="card-title mb-3">Bienvenido de nuevo</h4>
+                                <p class="text-muted small mb-4">Ingresá con tu cuenta para acceder a tus tests y recomendaciones.</p>
+
+                                <a id="googleBtn" class="btn btn-outline-success social-btn mb-2" href="/oauth2/authorization/google">
+                                    <i class="fab fa-google me-2"></i> Ingresar con Google
+                                </a>
+
+                                <div class="text-center my-3"><small class="text-muted">o usar tu correo electrónico</small></div>
+
+                                <form id="loginForm" action="/login" method="post">
+                                    <div class="form-floating mb-3">
+                                        <input class="form-control" id="email" name="username" type="email" placeholder="Correo electronico" required />
+                                        <label for="email">Correo electrónico</label>
+                                    </div>
+
+                                    <div class="form-floating mb-2 position-relative">
+                                        <input class="form-control" id="password" name="password" type="password" placeholder="Contraseña" required />
+                                        <label for="password">Contraseña</label>
+                                        <button type="button" id="togglePwd" class="btn btn-sm btn-outline-secondary" style="position:absolute; right:8px; top:8px;">Mostrar</button>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="remember-me" id="remember" name="remember-me" />
+                                            <label class="form-check-label small" for="remember">Recordarme</label>
+                                        </div>
+                                        <div><a href="/forgot-password" class="small">Olvidé mi contraseña</a></div>
+                                    </div>
+
+                                    <div class="d-grid mb-3">
+                                        <button class="btn btn-primary" type="submit">Ingresar</button>
+                                    </div>
+
+                                    <div class="text-center">
+                                        <small class="text-muted">¿No tenés cuenta? <a href="/register">Crear cuenta</a></small>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-top">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <ul class="list-inline text-center">
+                            <li class="list-inline-item">
+                                <a href="#!">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-twitter fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="#!">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-facebook-f fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="#!">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="small text-center text-muted fst-italic">Copyright &copy; uniRumbo 2026</div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/scripts.js"></script>
+        <script>
+            document.getElementById('togglePwd').addEventListener('click', function(){
+                const p = document.getElementById('password');
+                if (p.type === 'password') { p.type = 'text'; this.textContent = 'Ocultar'; }
+                else { p.type = 'password'; this.textContent = 'Mostrar'; }
+            });
+
+            // Simular login: aceptar cualquier email/contraseña y crear "sesión" en localStorage
+            (function(){
+                const loginForm = document.getElementById('loginForm');
+                const googleBtn = document.getElementById('googleBtn');
+
+                loginForm.addEventListener('submit', function(e){
+                    e.preventDefault();
+                    const email = document.getElementById('email').value.trim();
+                    const password = document.getElementById('password').value;
+                    if (!email || !password) {
+                        alert('Por favor completá correo y contraseña.');
+                        return;
+                    }
+
+                    // Simular proceso de login
+                    const user = { email: email, provider: 'local', loggedAt: new Date().toISOString() };
+                    try {
+                        localStorage.setItem('unirumbo_user', JSON.stringify(user));
+                        localStorage.setItem('unirumbo_session', 'active');
+                    } catch (err) {
+                        console.warn('No se pudo guardar sesión en localStorage', err);
+                    }
+
+                    // Mensaje simple y redirección a home
+                    alert('Inicio de sesión simulado. Bienvenido ' + email);
+                    window.location.href = '/';
+                });
+
+                // Simular OAuth Google
+                googleBtn.addEventListener('click', function(e){
+                    e.preventDefault();
+                    const user = { email: 'usuario.google@example.com', provider: 'google', loggedAt: new Date().toISOString() };
+                    try {
+                        localStorage.setItem('unirumbo_user', JSON.stringify(user));
+                        localStorage.setItem('unirumbo_session', 'active');
+                    } catch (err) { console.warn(err); }
+                    alert('Inicio de sesión simulado con Google. Redirigiendo...');
+                    window.location.href = '/';
+                });
+            })();
+        </script>
+    </body>
+</html>
